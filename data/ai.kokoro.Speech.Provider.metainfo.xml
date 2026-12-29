@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="generic">
+  <id>ai.kokoro.Speech.Provider</id>
+  <name>Kokoro Speech Provider</name>
+  <summary>Spiel speech provider for the Kokoro-82M voices</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>Speech provider for Kokoro-82M (Apache-2.0 weights) on ONNX Runtime, with eSpeak NG as the phonemizer.</p>
+  </description>
+  <provides>
+    <binary>speech-provider-kokoro</binary>
+    <dbus type="session">ai.kokoro.Speech.Provider</dbus>
+  </provides>
+  <custom>
+    <value key="Spiel::provider_name">Kokoro</value>
+  </custom>
+</component>

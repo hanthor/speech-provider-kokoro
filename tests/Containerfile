@@ -1,0 +1,13 @@
+FROM registry.fedoraproject.org/fedora:44
+RUN dnf -y install gcc gcc-c++ git pkgconf-pkg-config meson ninja-build cargo rust \
+      glib2-devel gobject-introspection-devel vala gstreamer1-devel gstreamer1-plugins-base-devel \
+      gstreamer1-plugins-good gstreamer1-plugins-base espeak-ng espeak-ng-devel dbus-daemon dbus-tools \
+      python3-gobject python3-gstreamer1 gtk-doc libsoup3-devel json-glib-devel && dnf clean all
+ARG SPEECHPROVIDER_REF=SPEECHPROVIDER_1_0_3+tuna2
+ARG SPIEL_REF=SPIEL_1_0_5+tuna2
+RUN git clone --depth 1 -b "$SPEECHPROVIDER_REF" https://github.com/tuna-os/libspeechprovider /src/libspeechprovider \
+ && meson setup /src/libspeechprovider/b /src/libspeechprovider --prefix=/usr -Dtests=false -Ddocs=false -Dintrospection=true \
+ && meson install -C /src/libspeechprovider/b
+RUN git clone --depth 1 -b "$SPIEL_REF" https://github.com/tuna-os/libspiel /src/libspiel \
+ && meson setup /src/libspiel/b /src/libspiel --prefix=/usr -Dtests=false -Ddocs=false \
+ && meson install -C /src/libspiel/b

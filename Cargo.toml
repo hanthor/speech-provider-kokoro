@@ -1,0 +1,20 @@
+[package]
+name = "speech-provider-kokoro"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+license = "GPL-3.0-or-later"
+description = "Spiel speech provider for Kokoro-82M (ONNX)"
+
+[dependencies]
+serde_json = "1.0.116"
+async-std = { version = "1.12.0", features = ["attributes"] }
+speechprovider = { git = "https://github.com/project-spiel/rust-bindings.git", package = "speechprovider" }
+zbus = "3.13"
+libc = "0.2"
+quick-xml = "0.38"
+ort = { version = "=2.0.0-rc.10", default-features = false, features = ["load-dynamic"] }
+zip = { version = "2", default-features = false }
+
+[profile.release]
+lto = "thin"
